@@ -1,0 +1,138 @@
+# API Reference (API仕様)
+
+## 概要
+
+`server/research-api.ts` がVite dev serverのミドルウェアとしてREST APIを提供します。
+
+Base URL: `http://localhost:5173`
+
+## Endpoints
+
+### POST /api/research
+
+新しい調査ジョブを開始します。
+
+**Request Body:**
+```json
+{
+  "topic": "quantum computing",
+  "language": "en"
+}
+```
+
+| フィールド | 型 | 必須 | 説明 |
+|-----------|-----|------|------|
+| topic | string | ✅ | 調査テーマ |
+| language | string | - | コンテンツ生成言語 (default: "ja") |
+
+**Response (202 Accepted):**
+```json
+{
+  "jobId": "job-g8qu981o-1775278119828",
+  "topic": "quantum computing",
+  "status": "running"
+}
+```
+
+**Error (409 Conflict):**
+```json
+{
+  "error": "別の調査が実行中です",
+  "runningTopic": "existing topic"
+}
+```
+
+### GET /api/research/:jobId
+
+特定ジョブのステータスとログを取得します。フロントエンドが2秒間隔でポーリングします。
+
+**Response (200):**
+```json
+{
+  "jobId": "job-g8qu981o-1775278119828",
+  "topic": "quantum computing",
+  "status": "running",
+  "startedAt": "2026-04-04T03:06:09.526Z",
+  "logs": [
+    {
+      "timestamp": "2026-04-04T03:06:09.527Z",
+      "phase": "start",
+      "message": "Research started: quantum computing"
+    },
+    {
+      "timestamp": "2026-04-04T03:06:15.123Z",
+      "phase": "web-search",
+      "message": "Web search: quantum computing trends 2026"
+    }
+  ],
+  "lang": "en"
+}
+```
+
+**status の値:**
+
+| status | 説明 |
+|--------|------|
+| running | 調査実行中 |
+| completed | 正常完了 |
+| error | エラー終了 |
+
+**phase の値:**
+
+| phase | 説明 | アイコン |
+|-------|------|---------|
+| start | 調査開始 | 🚀 Rocket |
+| web-search | Web検索・ページ取得 | 🌐 Globe |
+| paper-search | 論文データベース検索 | 📖 BookOpen |
+| synthesis | データ分析・要約 | 🧠 Brain |
+| writing | JSONファイル書き出し | 📤 FileOutput |
+| done | 完了 | ✅ CheckCircle |
+| error | エラー | ⚠️ AlertCircle |
+
+### GET /api/research
+
+全ジョブの一覧を取得します。
+
+**Response (200):**
+```json
+{
+  "jobs": {
+    "job-g8qu981o-1775278119828": {
+      "topic": "quantum computing",
+      "status": "completed",
+      "startedAt": "...",
+      "logs": [...],
+      "message": "Research complete: quantum computing",
+      "lang": "en"
+    }
+  }
+}
+```
+
+## データAPI (Static Files)
+
+Viteが `public/` ディレクトリを自動配信します。
+
+### GET /data/index.json
+
+トピック一覧マニフェスト。
+
+### GET /data/{slug}.json
+
+個別トピックの調査データ（ResearchData形式）。
+
+## Claude CLI 実行
+
+バックエンドは以下のコマンドでClaude CLIを起動します:
+
+```bash
+claude \
+  -p "Execute the research task described in the system prompt." \
+  --system-prompt-file .claude/tmp/prompt-{jobId}.txt \
+  --allowedTools "WebSearch,WebFetch,Read,Write,Skill" \
+  --max-turns 30 \
+  --output-format stream-json \
+  --verbose
+```
+
+`--output-format stream-json` により、NDJSON形式でイベントがストリームされ、バックエンドがリアルタイムでパースしてログに記録します。

@@ -1,0 +1,78 @@
+# Research Skill (調査スキル)
+
+## 概要
+
+`.claude/skills/research/SKILL.md` に定義されたClaude Codeスキルが、調査の全パイプラインを制御します。
+
+## 実行フロー
+
+```
+Phase 1: テーマ解析
+  ├── テーマからURL安全なslugを生成
+  └── 3-5個の検索クエリバリエーションを生成
+          │
+Phase 2: Web検索
+  ├── WebSearch × 3-5回（異なる角度のクエリ）
+  ├── 重複除去 → 10-15件のWebソース
+  ├── 重要な結果にWebFetchで詳細取得
+  └── 各ソースをタイプ分類 (news/blog/org/gov/encyclopedia/other)
+          │
+Phase 3: 学術論文検索
+  ├── Semantic Scholar API × 2-3回
+  │   URL: https://api.semanticscholar.org/graph/v1/paper/search
+  │   fields: title,abstract,year,authors,url,citationCount,openAccessPdf,venue
+  ├── paperIdで重複除去 → 15-20件の論文
+  ├── authors: [{authorId, name}] → name[]に変換
+  └── openAccessPdf: {url, status} → urlを抽出
+          │
+Phase 4: 分析・統合
+  ├── 概要 (summary): 2-4段落
+  ├── 主要な発見 (keyFindings): 5-8項目
+  ├── 重要性 (significance): 1段落
+  ├── キーワード (keywords): 15-25個 + relevance/category/relatedTerms
+  ├── 統計 (statistics): counts, yearRange, topAuthors
+  └── 落合式要約 (ochiaiSummary): 各論文に6項目生成
+          │
+Phase 5: JSONファイル出力
+  ├── Write: public/data/{slug}.json
+  ├── Read: public/data/index.json
+  └── Write: public/data/index.json (新規エントリ追加)
+          │
+Phase 6: 完了レポート
+  └── 収集結果のサマリーを出力
+```
+
+## Semantic Scholar API
+
+| 項目 | 値 |
+|------|-----|
+| Endpoint | `GET https://api.semanticscholar.org/graph/v1/paper/search` |
+| Query Params | `query` (必須), `limit` (default 10, max 100), `offset`, `fields` |
+| Recommended Fields | `title,abstract,year,authors,url,citationCount,openAccessPdf,venue` |
+| Rate Limit | 100 requests / 5 min (認証なし) |
+| API Key | 不要 |
+
+## 言語対応
+
+バックエンド（`server/research-api.ts`）がCLI起動時に `--system-prompt-file` 内で言語指示を付与:
+
+```
+CRITICAL LANGUAGE INSTRUCTION: ALL content you generate (overview summary,
+key findings, significance, keyword terms, ochiai summaries, snippets)
+MUST be written in {langName}.
+```
+
+これにより、UIの設定言語に合わせた言語でコンテンツが生成されます。
+
+## 落合陽一式論文要約
+
+各論文のabstractから以下の6項目を生成:
+
+| フィールド | 質問 | 目的 |
+|-----------|------|------|
+| what | どんなもの？ | 論文の概要把握 |
+| novelty | 先行研究と比べてどこがすごい？ | 新規性の理解 |
+| method | 技術や手法のキモ？ | 核心技術の把握 |
+| validation | どうやって有効だと検証した？ | 信頼性の確認 |
+| discussion | 議論はある？ | 限界・課題の認識 |
+| next | 次に読むべき論文は？ | 学習の継続 |
