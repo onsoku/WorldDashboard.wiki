@@ -1,0 +1,98 @@
+# Architecture
+
+## System Diagram
+
+```
+┌─────────────────────────────────────────────────────┐
+│                    Browser                          │
+│  ┌───────────────────────────────────────────────┐  │
+│  │              React Dashboard                  │  │
+│  │  ┌──────────┐ ┌────────────────────────────┐  │  │
+│  │  │ Sidebar  │ │ Main Content               │  │  │
+│  │  │          │ │ ┌────────────────────────┐  │  │  │
+│  │  │ Topics   │ │ │ StatsBar               │  │  │  │
+│  │  │ + New    │ │ ├────────────────────────┤  │  │  │
+│  │  │ Search   │ │ │ ThemeOverview          │  │  │  │
+│  │  │ Progress │ │ ├────────────────────────┤  │  │  │
+│  │  │          │ │ │ KeywordMap (Treemap)   │  │  │  │
+│  │  │          │ │ ├────────────────────────┤  │  │  │
+│  │  │          │ │ │ SourceList (Tabs)      │  │  │  │
+│  │  └──────────┘ │ └────────────────────────┘  │  │  │
+│  └───────────────────────────────────────────────┘  │
+│         │ fetch /data/*.json    │ POST/GET /api/    │
+└─────────┼───────────────────────┼───────────────────┘
+          │                       │
+┌─────────┼───────────────────────┼───────────────────┐
+│         ▼                       ▼                   │
+│  ┌─────────────┐   ┌──────────────────────────┐    │
+│  │ public/data/ │   │ Vite Middleware API       │    │
+│  │ index.json   │   │ POST /api/research        │    │
+│  │ {slug}.json  │   │ GET  /api/research/:id    │    │
+│  └─────────────┘   └──────────┬───────────────┘    │
+│                                │ spawn              │
+│                     ┌──────────▼───────────────┐    │
+│                     │ Claude CLI               │    │
+│                     │ --system-prompt-file      │    │
+│                     │ --output-format stream    │    │
+│                     └──────────┬───────────────┘    │
+│             Vite Dev Server    │                     │
+└────────────────────────────────┼─────────────────────┘
+                                 │
+          ┌──────────────────────┼──────────────────┐
+          ▼                      ▼                  ▼
+   ┌─────────────┐   ┌───────────────┐   ┌──────────────┐
+   │ WebSearch    │   │ WebFetch      │   │ Write        │
+   └─────────────┘   └───────┬───────┘   └──────────────┘
+                              │
+                    ┌─────────▼─────────┐
+                    │ Semantic Scholar  │
+                    │ API (free)        │
+                    └───────────────────┘
+```
+
+## Data Flow
+
+1. User inputs topic in browser
+2. `POST /api/research { topic, language }` sent to Vite middleware
+3. Middleware spawns Claude CLI with system prompt file
+4. Claude CLI executes the research skill (WebSearch, WebFetch, Write)
+5. `stream-json` events are parsed in real-time, updating `job.logs`
+6. Frontend polls `GET /api/research/:jobId` every 2 seconds
+7. On completion, frontend refreshes topic list and loads new data
+
+## Tech Stack
+
+| Layer | Technology | Rationale |
+|-------|-----------|-----------|
+| Frontend | React 18 + TypeScript | Type safety, rich ecosystem |
+| Build | Vite 6 | Fast HMR, serves `public/` automatically, middleware extensible |
+| Styling | Tailwind CSS 4 | Zero-config via `@tailwindcss/vite` plugin |
+| Charts | Recharts | React-native, built-in Treemap component |
+| Icons | Lucide React | Lightweight, tree-shakeable |
+| State | React Context + useState | Lightweight, no external library needed |
+| i18n | Custom (translations.ts) | Lightweight, sufficient for 6 languages |
+| Theming | CSS Custom Properties | Theme switching via `data-theme` attribute |
+| Backend API | Vite configureServer | No separate process, HMR-aware |
+| AI Agent | Claude Code CLI | Subscription auth, tool calling support |
+| Papers | Semantic Scholar API | Free, no API key, rich metadata |
+| Persistence | localStorage | Browser-side settings storage |
+| Data | JSON files in public/ | Auto-served by Vite, manually editable |
+
+## Component Tree
+
+```
+App (SettingsProvider)
+├── Layout
+│   ├── Sidebar
+│   │   └── TopicSelector
+│   │       └── ResearchProgress (conditional)
+│   ├── Header
+│   │   └── SettingsPanel
+│   └── Main Content
+│       ├── StatsBar
+│       ├── ThemeOverview
+│       ├── KeywordMap
+│       └── SourceList
+│           ├── PaperCard (default tab)
+│           └── WebSourceCard
+```

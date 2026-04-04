@@ -1,0 +1,72 @@
+# Research Skill
+
+## Overview
+
+The research pipeline is defined in `.claude/skills/research/SKILL.md` and executed by the Claude Code CLI.
+
+## Execution Flow
+
+```
+Phase 1: Topic Analysis
+  ├── Generate URL-safe slug from topic
+  └── Create 3-5 search query variations
+          │
+Phase 2: Web Search
+  ├── WebSearch x 3-5 (varied query angles)
+  ├── Deduplicate → 10-15 unique web sources
+  ├── WebFetch for promising results
+  └── Classify each source (news/blog/org/gov/encyclopedia/other)
+          │
+Phase 3: Academic Paper Search
+  ├── Semantic Scholar API x 2-3 queries
+  ├── Deduplicate by paperId → 15-20 papers
+  ├── Extract author names from [{authorId, name}]
+  └── Extract openAccessPdf URL
+          │
+Phase 4: Analysis & Synthesis
+  ├── Overview summary (2-4 paragraphs)
+  ├── Key findings (5-8 items)
+  ├── Significance statement
+  ├── Keywords (15-25) with relevance/category/relatedTerms
+  ├── Statistics
+  └── Ochiai-style summary for each paper (6 fields)
+          │
+Phase 5: JSON Output
+  ├── Write: public/data/{slug}.json
+  └── Update: public/data/index.json
+          │
+Phase 6: Completion Report
+```
+
+## Semantic Scholar API
+
+| Item | Value |
+|------|-------|
+| Endpoint | `GET https://api.semanticscholar.org/graph/v1/paper/search` |
+| Params | `query`, `limit` (max 100), `offset`, `fields` |
+| Fields | `title,abstract,year,authors,url,citationCount,openAccessPdf,venue` |
+| Rate Limit | 100 requests / 5 min (unauthenticated) |
+| Auth | Not required |
+
+## Language-Aware Content Generation
+
+The backend injects a language instruction into the system prompt:
+
+```
+CRITICAL LANGUAGE INSTRUCTION: ALL content you generate MUST be written in {language}.
+```
+
+This ensures the overview, key findings, keywords, and Ochiai summaries are all generated in the user's selected language.
+
+## Ochiai-style Paper Summary
+
+Each paper's abstract is analyzed to produce 6 structured fields:
+
+| Field | Question | Purpose |
+|-------|----------|---------|
+| what | What is it about? | Quick understanding |
+| novelty | What's novel? | Assess contribution |
+| method | Key technique? | Core methodology |
+| validation | How validated? | Credibility check |
+| discussion | Discussion points? | Limitations awareness |
+| next | What to read next? | Learning path |
