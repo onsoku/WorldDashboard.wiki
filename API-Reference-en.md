@@ -21,6 +21,7 @@ Start a new research job.
 |-------|------|----------|-------------|
 | topic | string | Yes | Research topic |
 | language | string | No | Content language (default: "ja") |
+| mode | string | No | Execution mode: `'new'` (default) / `'update'` |
 
 **Response (202):**
 ```json
@@ -65,6 +66,35 @@ Get job status and progress logs. Frontend polls this every 2 seconds.
 ### GET /api/research
 
 List all jobs.
+
+### POST /api/translate
+
+Translate an existing topic into another language.
+
+**Request:**
+```json
+{
+  "sourceSlug": "quantum-computing",
+  "targetLang": "en"
+}
+```
+
+| Field | Type | Required | Description |
+|-------|------|----------|-------------|
+| sourceSlug | string | Yes | Slug of the source topic to translate |
+| targetLang | string | Yes | Target language code (en/ja/zh/es/it/fr) |
+
+**Response (202):**
+```json
+{
+  "jobId": "job-translate-1775278119828",
+  "sourceSlug": "quantum-computing",
+  "targetLang": "en",
+  "status": "running"
+}
+```
+
+**Error (404):** Source topic not found.
 
 ### POST /api/import
 

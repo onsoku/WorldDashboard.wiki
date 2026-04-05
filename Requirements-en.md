@@ -86,6 +86,30 @@
 | FR-9.2 | An `extensions` field supports map, timeline, table, chart, and profile data | Required |
 | FR-9.3 | Extension types are defined as a discriminated union for type safety | Required |
 
+### FR-10: Version Updates
+| ID | Requirement | Priority |
+|----|------------|----------|
+| FR-10.1 | Existing topics can be partially corrected/updated (mode:'update') | Required |
+| FR-10.2 | Update history is tracked using the ResearchVersion type | Required |
+| FR-10.3 | Corrections are structured using the ResearchCorrection type | Required |
+| FR-10.4 | VersionHistory.tsx displays update history in a browsable list | Required |
+
+### FR-11: Translation
+| ID | Requirement | Priority |
+|----|------------|----------|
+| FR-11.1 | Existing topics can be translated to another language (POST /api/translate) | Required |
+| FR-11.2 | TranslateDialog.tsx provides a language selector for translation | Required |
+| FR-11.3 | Translated topics link back to the source via meta.sourceSlug / meta.sourceLang | Required |
+| FR-11.4 | Cultural difference assessment is included during translation | Required |
+
+### FR-12: Extended Charts & Maps
+| ID | Requirement | Priority |
+|----|------------|----------|
+| FR-12.1 | ChartExtension supports 7 chart types (bar/line/pie/area/radar/scatter/treemap) | Required |
+| FR-12.2 | ChartSeries type enables multi-series data | Required |
+| FR-12.3 | MapExtension is rendered by a Leaflet-based MapRenderer | Required |
+| FR-12.4 | Interactive maps using react-leaflet | Required |
+
 ### FR-5: Settings
 | ID | Requirement | Priority |
 |----|------------|----------|

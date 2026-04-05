@@ -35,6 +35,8 @@ interface ResearchData {
     createdAt?: string;      // ISO 8601
     queryTerms?: string[];   // 使用した検索クエリ一覧
     parentSlug?: string;     // ドリルダウン元トピックのslug
+    sourceSlug?: string;     // 翻訳元トピックのslug
+    sourceLang?: string;     // 翻訳元の言語コード
   };
   overview?: {
     summary?: string;        // 2-4段落の概要（Markdown対応）
@@ -51,6 +53,8 @@ interface ResearchData {
     topAuthors?: string[];   // 最大5人
   };
   extensions?: Extension[];  // 拡張データ（map/timeline/table/chart/profile）
+  versions?: ResearchVersion[];      // 更新履歴
+  corrections?: ResearchCorrection[]; // 修正内容
 }
 ```
 
@@ -117,6 +121,30 @@ interface OchiaiSummary {
 }
 ```
 
+## ResearchVersion
+
+```typescript
+interface ResearchVersion {
+  version: number;          // バージョン番号（1, 2, 3...）
+  updatedAt: string;        // ISO 8601
+  changeType: 'correction' | 'addition' | 'restructure';
+  summary: string;          // 変更内容の要約
+  fieldsChanged: string[];  // 変更されたフィールドパス
+}
+```
+
+## ResearchCorrection
+
+```typescript
+interface ResearchCorrection {
+  field: string;           // 修正対象フィールドパス（例: "overview.summary"）
+  oldValue?: string;       // 修正前の値
+  newValue: string;        // 修正後の値
+  reason: string;          // 修正理由
+  correctedAt: string;     // ISO 8601
+}
+```
+
 ## Extension（拡張データ型）
 
 判別共用体（discriminated union）により、`type` フィールドで各拡張データの型を識別します。
@@ -151,7 +179,15 @@ interface TableExtension {
 interface ChartExtension {
   type: 'chart';
   title?: string;
-  chartType: 'bar' | 'line' | 'pie';
+  chartType: 'bar' | 'line' | 'pie' | 'area' | 'radar' | 'scatter' | 'treemap';
+  data: { label: string; value: number }[];
+  series?: ChartSeries[];  // 複数系列データ（オプション）
+}
+
+interface ChartSeries {
+  name: string;
+  dataKey: string;
+  color?: string;
   data: { label: string; value: number }[];
 }
 

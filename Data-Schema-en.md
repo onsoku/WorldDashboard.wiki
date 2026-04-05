@@ -31,6 +31,8 @@ interface ResearchData {
     createdAt?: string;      // ISO 8601
     queryTerms?: string[];   // Search queries used
     parentSlug?: string;     // Parent topic slug (for drilldown)
+    sourceSlug?: string;     // Source topic slug (for translation)
+    sourceLang?: string;     // Source language code (for translation)
   };
   overview?: {
     summary?: string;        // 2-4 paragraphs (Markdown supported)
@@ -47,6 +49,8 @@ interface ResearchData {
     topAuthors?: string[];
   };
   extensions?: Extension[];  // Extended data (map/timeline/table/chart/profile)
+  versions?: ResearchVersion[];      // Update history
+  corrections?: ResearchCorrection[]; // Correction records
 }
 ```
 
@@ -111,6 +115,30 @@ interface OchiaiSummary {
 }
 ```
 
+## ResearchVersion
+
+```typescript
+interface ResearchVersion {
+  version: number;          // Version number (1, 2, 3...)
+  updatedAt: string;        // ISO 8601
+  changeType: 'correction' | 'addition' | 'restructure';
+  summary: string;          // Summary of changes
+  fieldsChanged: string[];  // Changed field paths
+}
+```
+
+## ResearchCorrection
+
+```typescript
+interface ResearchCorrection {
+  field: string;           // Target field path (e.g., "overview.summary")
+  oldValue?: string;       // Previous value
+  newValue: string;        // New value
+  reason: string;          // Reason for correction
+  correctedAt: string;     // ISO 8601
+}
+```
+
 ## Extension (Discriminated Union)
 
 The `type` field discriminates between extension variants:
@@ -145,7 +173,15 @@ interface TableExtension {
 interface ChartExtension {
   type: 'chart';
   title?: string;
-  chartType: 'bar' | 'line' | 'pie';
+  chartType: 'bar' | 'line' | 'pie' | 'area' | 'radar' | 'scatter' | 'treemap';
+  data: { label: string; value: number }[];
+  series?: ChartSeries[];  // Multi-series data (optional)
+}
+
+interface ChartSeries {
+  name: string;
+  dataKey: string;
+  color?: string;
   data: { label: string; value: number }[];
 }
 

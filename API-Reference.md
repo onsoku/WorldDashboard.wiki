@@ -24,6 +24,7 @@ Base URL: `http://localhost:5173`
 |-----------|-----|------|------|
 | topic | string | ✅ | 調査テーマ |
 | language | string | - | コンテンツ生成言語 (default: "ja") |
+| mode | string | - | 実行モード: `'new'`（デフォルト）/ `'update'` |
 
 **Response (202 Accepted):**
 ```json
@@ -106,6 +107,41 @@ Base URL: `http://localhost:5173`
       "lang": "en"
     }
   }
+}
+```
+
+### POST /api/translate
+
+既存トピックを別言語に翻訳します。
+
+**Request Body:**
+```json
+{
+  "sourceSlug": "quantum-computing",
+  "targetLang": "en"
+}
+```
+
+| フィールド | 型 | 必須 | 説明 |
+|-----------|-----|------|------|
+| sourceSlug | string | ✅ | 翻訳元トピックのslug |
+| targetLang | string | ✅ | 翻訳先言語コード（en/ja/zh/es/it/fr） |
+
+**Response (202 Accepted):**
+```json
+{
+  "jobId": "job-translate-1775278119828",
+  "sourceSlug": "quantum-computing",
+  "targetLang": "en",
+  "status": "running"
+}
+```
+
+**Error (404):**
+```json
+{
+  "error": "Source topic not found",
+  "sourceSlug": "nonexistent-topic"
 }
 ```
 

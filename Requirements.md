@@ -86,6 +86,30 @@
 | FR-9.2 | extensions フィールドで map/timeline/table/chart/profile の拡張データを格納可能 | 必須 |
 | FR-9.3 | 拡張データは判別共用体（discriminated union）で型安全に定義される | 必須 |
 
+### FR-10: バージョン更新
+| ID | 要求 | 優先度 |
+|----|------|--------|
+| FR-10.1 | 既存トピックを部分的に修正・更新できる（mode:'update'） | 必須 |
+| FR-10.2 | 更新履歴が ResearchVersion 型で記録される | 必須 |
+| FR-10.3 | 修正内容が ResearchCorrection 型で構造化される | 必須 |
+| FR-10.4 | VersionHistory.tsx で更新履歴を一覧・閲覧できる | 必須 |
+
+### FR-11: 翻訳
+| ID | 要求 | 優先度 |
+|----|------|--------|
+| FR-11.1 | 既存トピックを別言語に翻訳できる（POST /api/translate） | 必須 |
+| FR-11.2 | TranslateDialog.tsx で翻訳先言語を選択できる | 必須 |
+| FR-11.3 | 翻訳トピックは meta.sourceSlug / meta.sourceLang で元トピックと紐付けられる | 必須 |
+| FR-11.4 | 翻訳時に文化的差異の評価が付与される | 必須 |
+
+### FR-12: 拡張チャート・地図
+| ID | 要求 | 優先度 |
+|----|------|--------|
+| FR-12.1 | ChartExtension が7種の chartType に対応する（bar/line/pie/area/radar/scatter/treemap） | 必須 |
+| FR-12.2 | ChartSeries 型で複数系列データに対応する | 必須 |
+| FR-12.3 | MapExtension が Leaflet ベースの MapRenderer で描画される | 必須 |
+| FR-12.4 | react-leaflet を使用したインタラクティブ地図表示 | 必須 |
+
 ### FR-5: 設定
 | ID | 要求 | 優先度 |
 |----|------|--------|

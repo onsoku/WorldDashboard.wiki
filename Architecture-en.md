@@ -70,6 +70,7 @@
 | Styling | Tailwind CSS 4 | Zero-config via `@tailwindcss/vite` plugin |
 | Markdown | react-markdown + remark-gfm | GFM-capable Markdown rendering |
 | Charts | Recharts | React-native, built-in Treemap component |
+| Maps | Leaflet + react-leaflet | Lightweight, OSS, interactive maps |
 | Icons | Lucide React | Lightweight, tree-shakeable |
 | State | React Context + useState | Lightweight, no external library needed |
 | i18n | Custom (translations.ts) | Lightweight, sufficient for 6 languages |
@@ -95,6 +96,9 @@ App (SettingsProvider)
 │       ├── ThemeOverview (uses MarkdownContent)
 │       ├── KeywordMap
 │       ├── ExtensionRenderer (table/chart/timeline/map/profile)
+│       │   └── MapRenderer (Leaflet)
+│       ├── VersionHistory
+│       ├── TranslateDialog
 │       └── SourceList
 │           ├── PaperCard (default tab)
 │           └── WebSourceCard
@@ -106,3 +110,6 @@ App (SettingsProvider)
 |-----------|------|---------|
 | MarkdownContent | `src/components/MarkdownContent.tsx` | Wrapper around react-markdown + remark-gfm for rendering overview, findings, etc. |
 | ExtensionRenderer | `src/components/ExtensionRenderer.tsx` | Renders each extension type (table/chart/timeline/map/profile) from the extensions array |
+| MapRenderer | `src/components/MapRenderer.tsx` | Interactive map rendering using Leaflet + react-leaflet |
+| VersionHistory | `src/components/VersionHistory.tsx` | Displays topic update history and diffs |
+| TranslateDialog | `src/components/TranslateDialog.tsx` | Language selection dialog for topic translation |

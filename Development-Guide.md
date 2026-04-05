@@ -80,9 +80,12 @@ const translations = {
 | lucide-react | アイコン |
 | react-markdown | Markdownレンダリング |
 | remark-gfm | GFM（テーブル、タスクリスト等）対応プラグイン |
+| leaflet | 軽量インタラクティブ地図ライブラリ |
+| react-leaflet | Leaflet の React バインディング |
 
 ```bash
-npm install react-markdown remark-gfm
+npm install react-markdown remark-gfm leaflet react-leaflet
+npm install -D @types/leaflet
 ```
 
 ## ビルド

@@ -49,6 +49,9 @@ function MyComponent() {
 | `drilldown.*` | Drilldown research |
 | `export.*` | Export |
 | `import.*` | Import |
+| `update.*` | Version updates / corrections |
+| `version.*` | Version history display |
+| `translate.*` | Translation feature |
 
 ### New Translation Keys (v2)
 
@@ -58,6 +61,16 @@ function MyComponent() {
 | `drilldown.researchThis` | Research this topic | このトピックを調査する |
 | `export.button` | Export | エクスポート |
 | `import.button` | Import | インポート |
+| `update.button` | Update | 更新 |
+| `update.mode` | Update mode | 更新モード |
+| `update.correction` | Correction | 修正内容 |
+| `version.history` | Version history | 更新履歴 |
+| `version.current` | Current version | 現在のバージョン |
+| `version.changes` | Changes | 変更点 |
+| `translate.button` | Translate | 翻訳 |
+| `translate.selectLang` | Select target language | 翻訳先言語を選択 |
+| `translate.source` | Source | 翻訳元 |
+| `translate.culturalNote` | Cultural difference note | 文化的差異の注記 |
 
 ### Fallback
 

@@ -92,6 +92,7 @@
 | Styling | Tailwind CSS 4 | `@tailwindcss/vite` プラグインで設定不要 |
 | Markdown | react-markdown + remark-gfm | GFM対応Markdownレンダリング |
 | Charts | Recharts | React native、Treemapコンポーネント内蔵 |
+| Maps | Leaflet + react-leaflet | 軽量、OSS、インタラクティブ地図 |
 | Icons | Lucide React | 軽量、tree-shakeable |
 | State | React Context + useState | 軽量、外部ライブラリ不要 |
 | i18n | 自前実装 (translations.ts) | 軽量、6言語のみなので十分 |
@@ -117,6 +118,9 @@ App (SettingsProvider)
 │       ├── ThemeOverview (uses MarkdownContent)
 │       ├── KeywordMap
 │       ├── ExtensionRenderer (table/chart/timeline/map/profile)
+│       │   └── MapRenderer (Leaflet)
+│       ├── VersionHistory
+│       ├── TranslateDialog
 │       └── SourceList
 │           ├── PaperCard (default tab)
 │           └── WebSourceCard
@@ -128,6 +132,9 @@ App (SettingsProvider)
 |--------------|---------|------|
 | MarkdownContent | `src/components/MarkdownContent.tsx` | react-markdown + remark-gfm のラッパー。概要・発見事項等のMarkdownレンダリング |
 | ExtensionRenderer | `src/components/ExtensionRenderer.tsx` | extensions配列の各拡張データ（table/chart/timeline/map/profile）を判別し描画 |
+| MapRenderer | `src/components/MapRenderer.tsx` | Leaflet + react-leaflet によるインタラクティブ地図描画 |
+| VersionHistory | `src/components/VersionHistory.tsx` | トピックの更新履歴一覧・差分表示 |
+| TranslateDialog | `src/components/TranslateDialog.tsx` | トピック翻訳の言語選択ダイアログ |
 
 ## ファイル構成
 

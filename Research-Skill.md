@@ -7,6 +7,11 @@
 ## 実行フロー
 
 ```
+Phase 0: モード判定
+  ├── mode:'update' → 既存データを読み込み、修正・追記対象を特定
+  ├── mode:'translate' → sourceSlugのデータを読み込み、翻訳パイプラインへ
+  └── mode:'new'（デフォルト） → 通常の新規調査フローへ
+          │
 Phase 1: テーマ解析
   ├── テーマからURL安全なslugを生成
   └── 3-5個の検索クエリバリエーションを生成
@@ -93,3 +98,21 @@ MUST be written in {langName}.
 | timeline | 時系列の歴史・変遷がある場合 | 技術発展の年表 |
 | map | 地理的情報がある場合 | 研究機関の分布 |
 | profile | 人物・組織が主題の場合 | 研究者プロフィール |
+
+## 更新モード（mode:'update'）
+
+既存トピックの部分修正・追記を行います:
+
+1. Phase 0 で既存の `{slug}.json` を読み込む
+2. 修正対象フィールドを特定し、ResearchCorrection を生成
+3. 変更を適用して ResearchVersion を追加
+4. 更新済みJSONを書き出す
+
+## 翻訳モード（mode:'translate'）
+
+既存トピックを別言語に翻訳します:
+
+1. Phase 0 で `sourceSlug` のデータを読み込む
+2. 全テキストフィールドを指定言語に翻訳
+3. 文化的差異の評価を付与
+4. `meta.sourceSlug` / `meta.sourceLang` を設定して新規トピックとして保存

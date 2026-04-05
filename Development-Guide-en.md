@@ -65,9 +65,12 @@ Add translations to all 6 languages in `src/i18n/translations.ts`.
 | lucide-react | Icons |
 | react-markdown | Markdown rendering |
 | remark-gfm | GFM plugin (tables, task lists, etc.) |
+| leaflet | Lightweight interactive map library |
+| react-leaflet | React bindings for Leaflet |
 
 ```bash
-npm install react-markdown remark-gfm
+npm install react-markdown remark-gfm leaflet react-leaflet
+npm install -D @types/leaflet
 ```
 
 ## Build
