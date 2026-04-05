@@ -26,25 +26,27 @@ interface TopicEntry {
 ```typescript
 interface ResearchData {
   meta: {
-    topic: string;         // Topic name
-    slug: string;          // URL-safe ID
-    createdAt: string;     // ISO 8601
-    queryTerms: string[];  // Search queries used
+    topic: string;           // Topic name (required)
+    slug: string;            // URL-safe ID (required)
+    createdAt?: string;      // ISO 8601
+    queryTerms?: string[];   // Search queries used
+    parentSlug?: string;     // Parent topic slug (for drilldown)
   };
-  overview: {
-    summary: string;       // 2-4 paragraphs (newline-separated)
-    keyFindings: string[]; // 5-8 key findings
-    significance: string;  // Why this topic matters
+  overview?: {
+    summary?: string;        // 2-4 paragraphs (Markdown supported)
+    keyFindings?: string[];  // 5-8 key findings
+    significance?: string;   // Why this topic matters
   };
-  keywords: KeywordEntry[];
-  webSources: WebSource[];
-  academicPapers: AcademicPaper[];
-  statistics: {
-    totalWebSources: number;
-    totalPapers: number;
-    yearRange: { min: number; max: number };
-    topAuthors: string[];
+  keywords?: KeywordEntry[];
+  webSources?: WebSource[];
+  academicPapers?: AcademicPaper[];
+  statistics?: {
+    totalWebSources?: number;
+    totalPapers?: number;
+    yearRange?: { min: number; max: number };
+    topAuthors?: string[];
   };
+  extensions?: Extension[];  // Extended data (map/timeline/table/chart/profile)
 }
 ```
 
@@ -108,3 +110,56 @@ interface OchiaiSummary {
   next: string;        // What to read next?
 }
 ```
+
+## Extension (Discriminated Union)
+
+The `type` field discriminates between extension variants:
+
+```typescript
+type Extension =
+  | MapExtension
+  | TimelineExtension
+  | TableExtension
+  | ChartExtension
+  | ProfileExtension;
+
+interface MapExtension {
+  type: 'map';
+  title?: string;
+  markers: { lat: number; lng: number; label: string; description?: string }[];
+}
+
+interface TimelineExtension {
+  type: 'timeline';
+  title?: string;
+  events: { date: string; label: string; description?: string }[];
+}
+
+interface TableExtension {
+  type: 'table';
+  title?: string;
+  headers: string[];
+  rows: string[][];
+}
+
+interface ChartExtension {
+  type: 'chart';
+  title?: string;
+  chartType: 'bar' | 'line' | 'pie';
+  data: { label: string; value: number }[];
+}
+
+interface ProfileExtension {
+  type: 'profile';
+  title?: string;
+  name: string;
+  description?: string;
+  attributes?: Record<string, string>;
+}
+```
+
+### Usage Notes
+
+- The `extensions` array is optional. `ExtensionRenderer` only renders when it exists.
+- The `type` field determines which rendering component is used.
+- The AI research skill automatically generates appropriate extensions based on the topic.

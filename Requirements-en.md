@@ -57,6 +57,35 @@
 | FR-4.3 | Topic list can be filtered by keyword | Required |
 | FR-4.4 | Refresh button loads new data | Required |
 
+### FR-6: Drilldown Research
+| ID | Requirement | Priority |
+|----|------------|----------|
+| FR-6.1 | Clicking keywords, findings, or paper "next" fields starts a new research | Required |
+| FR-6.2 | Drilldown-generated topics retain a link to the parent via `meta.parentSlug` | Required |
+| FR-6.3 | Before drilling down, existing topics are checked — if found, switch immediately | Required |
+
+### FR-7: Import / Export
+| ID | Requirement | Priority |
+|----|------------|----------|
+| FR-7.1 | Download button in the header exports the current topic data as JSON | Required |
+| FR-7.2 | Upload button in the sidebar imports a JSON file | Required |
+| FR-7.3 | Drag & drop onto the sidebar also triggers import | Required |
+| FR-7.4 | POST /api/import endpoint handles server-side import | Required |
+
+### FR-8: Rich Display
+| ID | Requirement | Priority |
+|----|------------|----------|
+| FR-8.1 | Overview, findings, and other text fields render as Markdown | Required |
+| FR-8.2 | GFM (GitHub Flavored Markdown) tables, lists, and code blocks are supported | Required |
+| FR-8.3 | Extension data (tables, charts, timelines, etc.) is rendered by dedicated components | Required |
+
+### FR-9: Flexible Schema
+| ID | Requirement | Priority |
+|----|------------|----------|
+| FR-9.1 | All ResearchData fields are optional except `meta.topic` and `meta.slug` | Required |
+| FR-9.2 | An `extensions` field supports map, timeline, table, chart, and profile data | Required |
+| FR-9.3 | Extension types are defined as a discriminated union for type safety | Required |
+
 ### FR-5: Settings
 | ID | Requirement | Priority |
 |----|------------|----------|

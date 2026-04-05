@@ -46,6 +46,18 @@ function MyComponent() {
 | `source.*` | Source type badges |
 | `settings.*` | Settings panel |
 | `empty.*` | Empty state messages |
+| `drilldown.*` | Drilldown research |
+| `export.*` | Export |
+| `import.*` | Import |
+
+### New Translation Keys (v2)
+
+| Key | English | Japanese |
+|-----|---------|----------|
+| `drilldown.clickToResearch` | Click to start research | クリックして調査を開始 |
+| `drilldown.researchThis` | Research this topic | このトピックを調査する |
+| `export.button` | Export | エクスポート |
+| `import.button` | Import | インポート |
 
 ### Fallback
 

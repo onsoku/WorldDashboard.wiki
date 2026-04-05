@@ -56,6 +56,20 @@ return <button>{t('sidebar.refresh')}</button>;
 
 Add translations to all 6 languages in `src/i18n/translations.ts`.
 
+## Key Dependencies
+
+| Package | Purpose |
+|---------|---------|
+| react, react-dom | UI framework |
+| recharts | Treemap and chart rendering |
+| lucide-react | Icons |
+| react-markdown | Markdown rendering |
+| remark-gfm | GFM plugin (tables, task lists, etc.) |
+
+```bash
+npm install react-markdown remark-gfm
+```
+
 ## Build
 
 ```bash

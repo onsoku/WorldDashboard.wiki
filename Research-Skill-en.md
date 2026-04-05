@@ -24,12 +24,13 @@ Phase 3: Academic Paper Search
   └── Extract openAccessPdf URL
           │
 Phase 4: Analysis & Synthesis
-  ├── Overview summary (2-4 paragraphs)
-  ├── Key findings (5-8 items)
+  ├── Overview summary (2-4 paragraphs, Markdown)
+  ├── Key findings (5-8 items, Markdown)
   ├── Significance statement
   ├── Keywords (15-25) with relevance/category/relatedTerms
   ├── Statistics
-  └── Ochiai-style summary for each paper (6 fields)
+  ├── Ochiai-style summary for each paper (6 fields)
+  └── Extensions: table/chart/timeline/map/profile as appropriate
           │
 Phase 5: JSON Output
   ├── Write: public/data/{slug}.json
@@ -70,3 +71,19 @@ Each paper's abstract is analyzed to produce 6 structured fields:
 | validation | How validated? | Credibility check |
 | discussion | Discussion points? | Limitations awareness |
 | next | What to read next? | Learning path |
+
+## Markdown in Content
+
+Text fields such as `summary`, `keyFindings`, and `significance` are generated in Markdown format. The frontend `MarkdownContent.tsx` component renders them using `react-markdown` + `remark-gfm`.
+
+## Extension Generation
+
+The research skill automatically generates extension data in the `extensions` array based on the topic:
+
+| Type | When Generated | Example |
+|------|---------------|---------|
+| table | Comparative data exists | Method comparison, product specs |
+| chart | Numeric data exists | Market size trend, citation distribution |
+| timeline | Historical progression exists | Technology evolution timeline |
+| map | Geographic data exists | Research institution locations |
+| profile | Person/organization is the subject | Researcher profile |

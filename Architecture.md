@@ -28,6 +28,7 @@
 │  │ public/data/ │   │ Vite Middleware API       │    │
 │  │ index.json   │   │ POST /api/research        │    │
 │  │ {slug}.json  │   │ GET  /api/research/:id    │    │
+│  │              │   │ POST /api/import          │    │
 │  └─────────────┘   └──────────┬───────────────┘    │
 │                                │ spawn              │
 │                     ┌──────────▼───────────────┐    │
@@ -89,6 +90,7 @@
 | Frontend | React 18 + TypeScript | 型安全性、豊富なエコシステム |
 | Build | Vite 6 | 高速HMR、`public/` 自動配信、ミドルウェア拡張可能 |
 | Styling | Tailwind CSS 4 | `@tailwindcss/vite` プラグインで設定不要 |
+| Markdown | react-markdown + remark-gfm | GFM対応Markdownレンダリング |
 | Charts | Recharts | React native、Treemapコンポーネント内蔵 |
 | Icons | Lucide React | 軽量、tree-shakeable |
 | State | React Context + useState | 軽量、外部ライブラリ不要 |
@@ -112,12 +114,20 @@ App (SettingsProvider)
 │   │   └── SettingsPanel
 │   └── Main Content
 │       ├── StatsBar
-│       ├── ThemeOverview
+│       ├── ThemeOverview (uses MarkdownContent)
 │       ├── KeywordMap
+│       ├── ExtensionRenderer (table/chart/timeline/map/profile)
 │       └── SourceList
 │           ├── PaperCard (default tab)
 │           └── WebSourceCard
 ```
+
+### 新規コンポーネント
+
+| コンポーネント | ファイル | 役割 |
+|--------------|---------|------|
+| MarkdownContent | `src/components/MarkdownContent.tsx` | react-markdown + remark-gfm のラッパー。概要・発見事項等のMarkdownレンダリング |
+| ExtensionRenderer | `src/components/ExtensionRenderer.tsx` | extensions配列の各拡張データ（table/chart/timeline/map/profile）を判別し描画 |
 
 ## ファイル構成
 
@@ -133,7 +143,9 @@ WorldDashboard/
 │   ├── index.json                  # トピック一覧マニフェスト
 │   └── {slug}.json                 # 各トピックのデータ
 ├── src/
-│   ├── components/                 # UIコンポーネント (10ファイル)
+│   ├── components/                 # UIコンポーネント (12ファイル)
+│   │   ├── MarkdownContent.tsx     # Markdownレンダリングラッパー
+│   │   ├── ExtensionRenderer.tsx   # 拡張データ描画コンポーネント
 │   ├── context/SettingsContext.tsx  # テーマ・言語設定
 │   ├── hooks/useResearchData.ts    # データ読込hook
 │   ├── i18n/

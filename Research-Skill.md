@@ -26,12 +26,13 @@ Phase 3: 学術論文検索
   └── openAccessPdf: {url, status} → urlを抽出
           │
 Phase 4: 分析・統合
-  ├── 概要 (summary): 2-4段落
-  ├── 主要な発見 (keyFindings): 5-8項目
+  ├── 概要 (summary): 2-4段落（Markdown形式）
+  ├── 主要な発見 (keyFindings): 5-8項目（Markdown形式）
   ├── 重要性 (significance): 1段落
   ├── キーワード (keywords): 15-25個 + relevance/category/relatedTerms
   ├── 統計 (statistics): counts, yearRange, topAuthors
-  └── 落合式要約 (ochiaiSummary): 各論文に6項目生成
+  ├── 落合式要約 (ochiaiSummary): 各論文に6項目生成
+  └── 拡張データ (extensions): テーマに応じてtable/chart/timeline/map/profileを生成
           │
 Phase 5: JSONファイル出力
   ├── Write: public/data/{slug}.json
@@ -76,3 +77,19 @@ MUST be written in {langName}.
 | validation | どうやって有効だと検証した？ | 信頼性の確認 |
 | discussion | 議論はある？ | 限界・課題の認識 |
 | next | 次に読むべき論文は？ | 学習の継続 |
+
+## Markdown対応
+
+概要 (`summary`)、主要な発見 (`keyFindings`)、重要性 (`significance`) などのテキストフィールドはMarkdown形式で生成されます。フロントエンドの `MarkdownContent.tsx` が `react-markdown` + `remark-gfm` を使用してレンダリングします。
+
+## 拡張データ生成
+
+調査テーマの特性に応じて、以下の拡張データを `extensions` 配列に自動生成します:
+
+| type | 生成条件 | 例 |
+|------|---------|-----|
+| table | 比較データが存在する場合 | 手法比較表、製品スペック表 |
+| chart | 数値データが存在する場合 | 市場規模推移、引用数分布 |
+| timeline | 時系列の歴史・変遷がある場合 | 技術発展の年表 |
+| map | 地理的情報がある場合 | 研究機関の分布 |
+| profile | 人物・組織が主題の場合 | 研究者プロフィール |

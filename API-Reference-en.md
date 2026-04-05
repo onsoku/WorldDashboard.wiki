@@ -66,6 +66,37 @@ Get job status and progress logs. Frontend polls this every 2 seconds.
 
 List all jobs.
 
+### POST /api/import
+
+Import an external JSON file. Accepts ResearchData-formatted JSON, saves it to `public/data/`, and updates index.json.
+
+**Request:**
+
+`Content-Type: multipart/form-data` or `application/json`
+
+For multipart/form-data:
+- Attach a JSON file in the `file` field
+
+For application/json:
+```json
+{
+  "meta": { "topic": "...", "slug": "..." },
+  "overview": { ... },
+  ...
+}
+```
+
+**Response (200):**
+```json
+{
+  "success": true,
+  "slug": "imported-topic",
+  "topic": "Imported Topic"
+}
+```
+
+**Error (400):** Invalid JSON format — `meta.topic` and `meta.slug` are required.
+
 ## Static Data API
 
 Vite auto-serves files from `public/`:

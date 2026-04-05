@@ -71,6 +71,20 @@ const translations = {
 };
 ```
 
+## 主要依存パッケージ
+
+| パッケージ | 用途 |
+|-----------|------|
+| react, react-dom | UIフレームワーク |
+| recharts | Treemap・チャート描画 |
+| lucide-react | アイコン |
+| react-markdown | Markdownレンダリング |
+| remark-gfm | GFM（テーブル、タスクリスト等）対応プラグイン |
+
+```bash
+npm install react-markdown remark-gfm
+```
+
 ## ビルド
 
 ```bash

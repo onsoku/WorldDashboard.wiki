@@ -28,6 +28,7 @@
 │  │ public/data/ │   │ Vite Middleware API       │    │
 │  │ index.json   │   │ POST /api/research        │    │
 │  │ {slug}.json  │   │ GET  /api/research/:id    │    │
+│  │              │   │ POST /api/import          │    │
 │  └─────────────┘   └──────────┬───────────────┘    │
 │                                │ spawn              │
 │                     ┌──────────▼───────────────┐    │
@@ -67,6 +68,7 @@
 | Frontend | React 18 + TypeScript | Type safety, rich ecosystem |
 | Build | Vite 6 | Fast HMR, serves `public/` automatically, middleware extensible |
 | Styling | Tailwind CSS 4 | Zero-config via `@tailwindcss/vite` plugin |
+| Markdown | react-markdown + remark-gfm | GFM-capable Markdown rendering |
 | Charts | Recharts | React-native, built-in Treemap component |
 | Icons | Lucide React | Lightweight, tree-shakeable |
 | State | React Context + useState | Lightweight, no external library needed |
@@ -90,9 +92,17 @@ App (SettingsProvider)
 │   │   └── SettingsPanel
 │   └── Main Content
 │       ├── StatsBar
-│       ├── ThemeOverview
+│       ├── ThemeOverview (uses MarkdownContent)
 │       ├── KeywordMap
+│       ├── ExtensionRenderer (table/chart/timeline/map/profile)
 │       └── SourceList
 │           ├── PaperCard (default tab)
 │           └── WebSourceCard
 ```
+
+### New Components
+
+| Component | File | Purpose |
+|-----------|------|---------|
+| MarkdownContent | `src/components/MarkdownContent.tsx` | Wrapper around react-markdown + remark-gfm for rendering overview, findings, etc. |
+| ExtensionRenderer | `src/components/ExtensionRenderer.tsx` | Renders each extension type (table/chart/timeline/map/profile) from the extensions array |

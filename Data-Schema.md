@@ -30,25 +30,27 @@ interface TopicEntry {
 ```typescript
 interface ResearchData {
   meta: {
-    topic: string;         // テーマ名
-    slug: string;          // URL安全なID
-    createdAt: string;     // ISO 8601
-    queryTerms: string[];  // 使用した検索クエリ一覧
+    topic: string;           // テーマ名（必須）
+    slug: string;            // URL安全なID（必須）
+    createdAt?: string;      // ISO 8601
+    queryTerms?: string[];   // 使用した検索クエリ一覧
+    parentSlug?: string;     // ドリルダウン元トピックのslug
   };
-  overview: {
-    summary: string;       // 2-4段落の概要（改行区切り）
-    keyFindings: string[]; // 5-8個の主要な発見
-    significance: string;  // テーマの重要性（1段落）
+  overview?: {
+    summary?: string;        // 2-4段落の概要（Markdown対応）
+    keyFindings?: string[];  // 5-8個の主要な発見
+    significance?: string;   // テーマの重要性（1段落）
   };
-  keywords: KeywordEntry[];
-  webSources: WebSource[];
-  academicPapers: AcademicPaper[];
-  statistics: {
-    totalWebSources: number;
-    totalPapers: number;
-    yearRange: { min: number; max: number };
-    topAuthors: string[];  // 最大5人
+  keywords?: KeywordEntry[];
+  webSources?: WebSource[];
+  academicPapers?: AcademicPaper[];
+  statistics?: {
+    totalWebSources?: number;
+    totalPapers?: number;
+    yearRange?: { min: number; max: number };
+    topAuthors?: string[];   // 最大5人
   };
+  extensions?: Extension[];  // 拡張データ（map/timeline/table/chart/profile）
 }
 ```
 
@@ -114,6 +116,59 @@ interface OchiaiSummary {
   next: string;        // 次に読むべき論文は？
 }
 ```
+
+## Extension（拡張データ型）
+
+判別共用体（discriminated union）により、`type` フィールドで各拡張データの型を識別します。
+
+```typescript
+type Extension =
+  | MapExtension
+  | TimelineExtension
+  | TableExtension
+  | ChartExtension
+  | ProfileExtension;
+
+interface MapExtension {
+  type: 'map';
+  title?: string;
+  markers: { lat: number; lng: number; label: string; description?: string }[];
+}
+
+interface TimelineExtension {
+  type: 'timeline';
+  title?: string;
+  events: { date: string; label: string; description?: string }[];
+}
+
+interface TableExtension {
+  type: 'table';
+  title?: string;
+  headers: string[];
+  rows: string[][];
+}
+
+interface ChartExtension {
+  type: 'chart';
+  title?: string;
+  chartType: 'bar' | 'line' | 'pie';
+  data: { label: string; value: number }[];
+}
+
+interface ProfileExtension {
+  type: 'profile';
+  title?: string;
+  name: string;
+  description?: string;
+  attributes?: Record<string, string>;
+}
+```
+
+### 拡張データの使い方
+
+- `extensions` 配列は省略可能。存在する場合のみ `ExtensionRenderer` が描画
+- 各拡張の `type` フィールドで描画コンポーネントが決定される
+- AIスキルが調査内容に応じて適切な拡張データを自動生成
 
 ## データ例
 

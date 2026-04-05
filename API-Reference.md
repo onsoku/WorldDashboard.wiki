@@ -109,6 +109,48 @@ Base URL: `http://localhost:5173`
 }
 ```
 
+### POST /api/import
+
+外部JSONファイルをインポートします。ResearchData形式のJSONを受け取り、`public/data/` に保存してindex.jsonを更新します。
+
+**Request:**
+
+`Content-Type: multipart/form-data` または `application/json`
+
+multipart/form-dataの場合:
+- `file` フィールドにJSONファイルを添付
+
+application/jsonの場合:
+```json
+{
+  "meta": { "topic": "...", "slug": "..." },
+  "overview": { ... },
+  ...
+}
+```
+
+**Response (200):**
+```json
+{
+  "success": true,
+  "slug": "imported-topic",
+  "topic": "Imported Topic"
+}
+```
+
+**Error (400):**
+```json
+{
+  "error": "Invalid JSON format: meta.topic and meta.slug are required"
+}
+```
+
+| フィールド | 説明 |
+|-----------|------|
+| success | インポート成功フラグ |
+| slug | 保存されたトピックのslug |
+| topic | トピック名 |
+
 ## データAPI (Static Files)
 
 Viteが `public/` ディレクトリを自動配信します。
