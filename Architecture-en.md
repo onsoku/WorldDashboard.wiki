@@ -113,3 +113,30 @@ App (SettingsProvider)
 | MapRenderer | `src/components/MapRenderer.tsx` | Interactive map rendering using Leaflet + react-leaflet |
 | VersionHistory | `src/components/VersionHistory.tsx` | Displays topic update history and diffs |
 | TranslateDialog | `src/components/TranslateDialog.tsx` | Language selection dialog for topic translation |
+
+## SVG Diagram Rendering (added in v1.0.1)
+
+### Component
+
+`DiagramRenderer` in `ExtensionRenderer.tsx` renders SVG diagrams.
+
+### Security
+
+The `sanitizeSvg()` function prevents XSS attacks:
+- Removes `<script>` tags
+- Removes `<foreignObject>` tags
+- Removes `on*` event handler attributes
+- Removes `javascript:` protocol references
+
+### Theme Support
+
+- SVG container has a beige background (`#E2D8C3`)
+- Ensures diagram visibility in dark and monochrome themes
+- SVG text can use `currentColor` to follow the parent theme
+
+### JSON Repair & Delete (added in v1.0.1)
+
+- `validateAndRepairJson()`: 4-strategy automatic repair
+- `DELETE /api/topic/:slug`: Removes data file and index.json entry
+- `POST /api/repair/:slug`: UI-triggered repair
+- Frontend shows repair/delete buttons when JSON parse errors occur

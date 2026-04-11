@@ -147,3 +147,63 @@ claude \
 ```
 
 The `stream-json` format emits NDJSON events that the backend parses in real-time to populate progress logs.
+
+### DELETE /api/topic/:slug
+
+Deletes a topic's data file and its entry from index.json (added in v1.0.1).
+
+**Response (200):**
+```json
+{
+  "slug": "topic-to-delete",
+  "status": "deleted"
+}
+```
+
+**Error (404):**
+```json
+{
+  "error": "Topic not found"
+}
+```
+
+### POST /api/repair/:slug
+
+Attempts automatic repair of a broken JSON data file (added in v1.0.1).
+
+Repair strategies (tried in order):
+1. Remove trailing commas
+2. Remove control characters
+3. Fix unescaped newlines in strings
+4. Truncate at last valid closing brace
+
+**Response (200 — repaired):**
+```json
+{
+  "slug": "broken-topic",
+  "status": "repaired"
+}
+```
+
+**Response (200 — already valid):**
+```json
+{
+  "slug": "valid-topic",
+  "status": "already_valid"
+}
+```
+
+**Response (422 — unrepairable):**
+```json
+{
+  "slug": "unrepairable-topic",
+  "status": "unrepairable",
+  "error": "Automatic repair failed. Consider deleting this topic."
+}
+```
+
+### GET /api/research/:jobId — additional field (v1.0.1)
+
+| Field | Type | Description |
+|-------|------|-------------|
+| slug | string \| undefined | Slug of the data file written by the job. Used by the frontend to auto-select the topic after completion |

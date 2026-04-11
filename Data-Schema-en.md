@@ -199,3 +199,21 @@ interface ProfileExtension {
 - The `extensions` array is optional. `ExtensionRenderer` only renders when it exists.
 - The `type` field determines which rendering component is used.
 - The AI research skill automatically generates appropriate extensions based on the topic.
+
+### DiagramExtension (added in v1.0.1)
+
+```typescript
+interface DiagramExtension {
+  type: 'diagram';
+  title?: string;
+  svg: string;  // SVG markup string
+}
+```
+
+SVG diagrams are sanitized on the frontend before rendering:
+- `<script>` tags removed
+- `<foreignObject>` tags removed
+- `on*` event attributes removed
+- `javascript:` protocol references removed
+
+Diagrams are displayed in a beige (`#E2D8C3`) container to ensure visibility across all themes including dark mode.

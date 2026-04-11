@@ -214,3 +214,63 @@ claude \
 ```
 
 `--output-format stream-json` により、NDJSON形式でイベントがストリームされ、バックエンドがリアルタイムでパースしてログに記録します。
+
+### DELETE /api/topic/:slug
+
+指定トピックのデータファイルとindex.jsonエントリを削除します（v1.0.1追加）。
+
+**Response (200):**
+```json
+{
+  "slug": "topic-to-delete",
+  "status": "deleted"
+}
+```
+
+**Error (404):**
+```json
+{
+  "error": "Topic not found"
+}
+```
+
+### POST /api/repair/:slug
+
+壊れたJSONデータファイルの自動修復を試みます（v1.0.1追加）。
+
+修復戦略（順に試行）:
+1. 末尾カンマの除去
+2. 制御文字の除去
+3. 文字列内エスケープされていない改行の修正
+4. 最後の有効な閉じ括弧での切り詰め
+
+**Response (200 — 修復成功):**
+```json
+{
+  "slug": "broken-topic",
+  "status": "repaired"
+}
+```
+
+**Response (200 — 既に正常):**
+```json
+{
+  "slug": "valid-topic",
+  "status": "already_valid"
+}
+```
+
+**Response (422 — 修復不可):**
+```json
+{
+  "slug": "unrepairable-topic",
+  "status": "unrepairable",
+  "error": "Automatic repair failed. Consider deleting this topic."
+}
+```
+
+### GET /api/research/:jobId の追加フィールド（v1.0.1）
+
+| フィールド | 型 | 説明 |
+|-----------|-----|------|
+| slug | string \| undefined | ジョブが書き込んだデータファイルのslug。ジョブ完了後にフロントエンドが自動選択に使用 |

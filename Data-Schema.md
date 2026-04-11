@@ -245,3 +245,21 @@ interface ProfileExtension {
   "statistics": { "totalWebSources": 6, "totalPapers": 5, "yearRange": { "min": 2024, "max": 2025 }, "topAuthors": ["..."] }
 }
 ```
+
+### DiagramExtension（v1.0.1追加）
+
+```typescript
+interface DiagramExtension {
+  type: 'diagram';
+  title?: string;
+  svg: string;  // SVGマークアップ文字列
+}
+```
+
+SVG図はフロントエンドで以下のサニタイズ処理を経て描画されます:
+- `<script>` タグの除去
+- `<foreignObject>` タグの除去
+- `on*` イベント属性の除去
+- `javascript:` プロトコルの除去
+
+描画時にはベージュ背景（`#E2D8C3`）のコンテナ内に表示され、ダークモードでも視認性が確保されます。

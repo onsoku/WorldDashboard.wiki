@@ -170,3 +170,30 @@ WorldDashboard/
 ├── vite.config.ts
 └── package.json
 ```
+
+## SVGダイアグラム描画（v1.0.1追加）
+
+### コンポーネント
+
+`ExtensionRenderer.tsx` 内の `DiagramRenderer` がSVG図を描画します。
+
+### セキュリティ
+
+`sanitizeSvg()` 関数がXSS攻撃を防止:
+- `<script>` タグ除去
+- `<foreignObject>` タグ除去
+- `on*` イベントハンドラ除去
+- `javascript:` プロトコル除去
+
+### テーマ対応
+
+- SVGコンテナにベージュ背景（`#E2D8C3`）を設定
+- ダーク・モノクロテーマでも図の視認性を確保
+- SVG内テキストは `currentColor` で親テーマに追従可能
+
+### JSON修復・削除（v1.0.1追加）
+
+- `validateAndRepairJson()`: 4段階の自動修復戦略
+- `DELETE /api/topic/:slug`: データファイルとindex.jsonエントリの削除
+- `POST /api/repair/:slug`: UIからの修復トリガー
+- フロントエンドはJSONパースエラー時に修復・削除ボタンを表示
